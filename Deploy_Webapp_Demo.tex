@@ -1,0 +1,195 @@
+% Deploy Your Web App Online -- Demo Slides
+% Covers: (1) Streamlit via GitHub + Streamlit Community Cloud
+%         (2) Standalone HTML via GitHub Pages / static hosting
+%
+% Compile: pdflatex Deploy_Webapp_Demo.tex
+% (run twice if needed for navigation/toc)
+%
+% Page-by-page debug: comment out from a \section{...} or \begin{frame}
+% down to \end{frame} to isolate the slide that causes an error.
+% In \texttt{} always escape underscore: \texttt{foo\_bar} not \texttt{foo_bar}.
+\documentclass[11pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.5,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!8},
+}
+\sloppy
+
+\title{Deploy Your Web App Online}
+\subtitle{Share one link -- no installation for users}
+\author{MFE5150 FDA -- Web App Demo}
+\institute{}
+\date{\today}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+\section{Overview}
+% ---------------------------------------------------------------------------
+
+\begin{frame}{Today's goal}
+  \begin{itemize}
+    \item \textbf{Part 1:} Deploy a \textbf{Streamlit} app so others can use it with a single link (GitHub + Streamlit Community Cloud).
+    \item \textbf{Part 2:} Deploy a \textbf{standalone HTML} file so others can open it in the browser with a single link (e.g.\ GitHub Pages).
+  \end{itemize}
+  \vspace{0.5em}
+  \textbf{Result:} Anyone can open your app in a browser -- no Python, no terminal, no extra setup.
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\section{Part 1: Streamlit -- GitHub + Streamlit Community Cloud}
+% ---------------------------------------------------------------------------
+
+\begin{frame}{Part 1: Streamlit app -- two roles}
+  \begin{block}{GitHub}
+    Stores your \textbf{code} (e.g.\ \texttt{app.py}, \texttt{requirements.txt}).\\
+    GitHub \textbf{does not run} your Streamlit app -- it only hosts the files.
+  \end{block}
+  \vspace{0.5em}
+  \begin{block}{Streamlit Community Cloud}
+    \textbf{Runs} your app: it pulls code from GitHub, installs dependencies, and serves the app.\\
+    You get a \textbf{shareable URL} (e.g.\ \url{https://your-app.streamlit.app}).
+  \end{block}
+  \vspace{0.5em}
+  \textbf{Typical flow:} Put code on GitHub $\rightarrow$ Connect repo to Streamlit Cloud $\rightarrow$ Deploy $\rightarrow$ Share the link.
+\end{frame}
+
+\begin{frame}[fragile]{Step 1: Put your app on GitHub}
+  \begin{enumerate}
+    \item Create a \textbf{new repository} on \url{https://github.com} (e.g.\ \texttt{my-finance-webapp}).
+    \item In your project folder, ensure you have at least:
+      \begin{itemize}
+        \item \texttt{app.py} (Streamlit entry point)
+        \item \texttt{requirements.txt} (in the \textbf{same} folder as \texttt{app.py})
+      \end{itemize}
+    \item Push your code (e.g.\ \texttt{webapp/} contents or the whole repo):
+\begin{verbatim}
+git init
+git add .
+git commit -m "Add Streamlit app"
+git remote add origin https://github.com/USER/REPO.git
+git push -u origin main
+\end{verbatim}
+  \end{enumerate}
+  \textbf{Important:} If your app lives in a subfolder (e.g.\ \texttt{webapp/}), that folder must contain both \texttt{app.py} and \texttt{requirements.txt}; you will specify this folder in Streamlit Cloud.
+\end{frame}
+
+\begin{frame}{Step 2: Deploy on Streamlit Community Cloud}
+  \begin{enumerate}
+    \item Go to \url{https://share.streamlit.io} (or \url{https://streamlit.io/cloud}).
+    \item \textbf{Sign in with GitHub} (authorize if asked).
+    \item Click \textbf{``New app''} (or ``Deploy an app'').
+    \item Choose:
+      \begin{itemize}
+        \item \textbf{Repository:} \texttt{YOUR\_USERNAME/YOUR\_REPO}
+        \item \textbf{Branch:} \texttt{main} (or your default branch)
+        \item \textbf{Main file path:} \texttt{app.py} \\
+          If \texttt{app.py} is inside \texttt{webapp/}, use \texttt{webapp/app.py}.
+        \item \textbf{App URL:} optional; you get a default like \texttt{your-app-name.streamlit.app}.
+      \end{itemize}
+    \item Click \textbf{Deploy}. Wait a few minutes for the first build (it runs \texttt{pip install -r requirements.txt} automatically).
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Step 3: Share the link}
+  \begin{itemize}
+    \item After deployment, Streamlit Cloud shows your app URL, e.g.\\
+      \url{https://your-app-name.streamlit.app}
+    \item Share this URL with anyone -- they open it in a browser, no Python or installation needed.
+    \item When you push new commits to the same branch, Streamlit Cloud can be set to \textbf{rebuild automatically} (check the app settings).
+  \end{itemize}
+  \vspace{0.5em}
+  \begin{block}{Quick checklist}
+    \texttt{requirements.txt} next to \texttt{app.py} \checkmark \quad
+    Repository is public (for free tier) \checkmark \quad
+    Main file path correct (e.g.\ \texttt{webapp/app.py}) \checkmark
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\section{Part 2: Standalone HTML -- Deploy Online Too}
+% ---------------------------------------------------------------------------
+
+\begin{frame}{Part 2: Standalone HTML -- deploy online too}
+  If you submitted a \textbf{single HTML file} (or HTML + CSS + JS in a folder), you can still put it online and share \textbf{one link}.
+  \vspace{0.5em}
+  \begin{itemize}
+    \item No server-side code needed -- the browser runs everything.
+    \item Use \textbf{static hosting}: upload your file(s) and get a URL.
+  \end{itemize}
+  \vspace{0.5em}
+  \textbf{Common free options:}
+  \begin{itemize}
+    \item \textbf{GitHub Pages} -- good if your project is already on GitHub.
+    \item \textbf{Netlify} or \textbf{Vercel} -- drag-and-drop or connect a repo.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Option A: GitHub Pages (single HTML or folder)}
+  \begin{enumerate}
+    \item Create a GitHub repository (e.g.\ \texttt{my-html-app}).
+    \item Push your \textbf{standalone HTML file} (and any \texttt{.css}, \texttt{.js}, or assets):
+      \begin{itemize}
+        \item Either put \texttt{index.html} in the \textbf{root} of the repo, or
+        \item Or put files in a folder (e.g.\ \texttt{docs/}) and set that as the source in step 3.
+      \end{itemize}
+    \item In the repo: \textbf{Settings} $\rightarrow$ \textbf{Pages}.
+    \item Under ``Source'' (or ``Build and deployment''):
+      \begin{itemize}
+        \item Choose \textbf{Deploy from a branch}.
+        \item Branch: \texttt{main} (or \texttt{master}); folder: \texttt{/ (root)} or \texttt{/docs} if your HTML is in \texttt{docs}.
+      \end{itemize}
+    \item Save. In a minute, your site is at:\\
+      \url{https://YOUR_USERNAME.github.io/YOUR_REPO/}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Option B: Netlify or Vercel (single HTML)}
+  \begin{itemize}
+    \item \textbf{Netlify:} \url{https://app.netlify.com} $\rightarrow$ ``Add new site'' $\rightarrow$ ``Deploy manually''. Drag and drop the folder with \texttt{index.html}; you get a URL like \texttt{xxx.netlify.app}.
+    \item \textbf{Vercel:} \url{https://vercel.com} $\rightarrow$ ``Add New'' $\rightarrow$ ``Project''. Import your GitHub repo or upload; you get a URL.
+  \end{itemize}
+  \vspace{0.5em}
+  \begin{block}{Naming}
+    If your file is \texttt{report.html}, the URL will be \texttt{.../report.html}. For a ``clean'' URL like \texttt{.../}, name the main file \texttt{index.html}.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Summary: one link for everyone}
+  \begin{center}
+    \begin{tabular}{lll}
+      \textbf{What you have} & \textbf{Where to deploy} & \textbf{Share} \\
+      \hline
+      Streamlit (\texttt{app.py}) & GitHub + Streamlit Community Cloud & \texttt{xxx.streamlit.app} \\
+      Standalone HTML & GitHub Pages / Netlify / Vercel & \texttt{xxx.github.io/...} or \texttt{xxx.netlify.app} \\
+    \end{tabular}
+  \end{center}
+  \vspace{1em}
+  \textbf{Takeaway:} Whether you built a Streamlit app or a single HTML file, you can deploy it online and share one link so others can use it without installing anything.
+\end{frame}
+
+\begin{frame}{}
+  \begin{center}
+    \Large \textbf{Questions?}
+    \vspace{1em}
+    \normalsize
+    Streamlit Cloud: \url{https://share.streamlit.io}\\
+    GitHub Pages: repo \textbf{Settings} $\rightarrow$ \textbf{Pages}
+  \end{center}
+\end{frame}
+
+\end{document}
